@@ -24,6 +24,7 @@
 | [sdlc-ci-runners/](sdlc-ci-runners/README.ru.md) | 在 Kubernetes 中自托管 GitHub Actions runner：ARC runner scale sets、带 registry 缓存的 rootless BuildKit，不用 privileged docker，pull request 单独的池 | 草稿，持续演进 |
 | [device-workstation-stages/](device-workstation-stages/README.ru.md) | 工作站即代码：分阶段的操作系统标准（现为 Ubuntu LTS，Omarchy 为候选）、操作系统之外的开发环境（Nix、Dev Containers）、以重建代替整盘备份、内核与内存防护、恢复演练 | 草稿，持续演进 |
 | [generative-ui/](generative-ui/README.zh-CN.md) | 自托管开源技术栈上的生成式界面：三个表达力层级（调用工具得到组件、声明式界面、通过 MCP Apps 接入的第三方应用）、AG-UI 传输、可靠性回路、已测量的格式 token 长度 | 草稿，持续演进 |
+| [adlc-app-pipeline/](adlc-app-pipeline/README.md) | 与编码智能体共同生产应用的流水线：需求、OpenSpec 变更、验收场景、智能体提示词、清理扫描、拉取请求、验收、复盘；三层结构（Copier 骨架、可复用工作流、检查包），由 Renovate 推送更新；把每条教训提升为最强防护的规则 | 草稿，持续演进 |
 
 计划中：AI 网关、身份。
 
