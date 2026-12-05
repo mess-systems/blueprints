@@ -1,0 +1,5 @@
+root = Card(col)
+col = Column([title, value, trend])
+title = Text("Monthly Revenue", "caption")
+value = Text("$48,294")
+trend = Text("+12.5% from last month", "body")

@@ -1,0 +1,4 @@
+root = Card([title, value, trend])
+title = TextContent("Monthly Revenue", "small-heavy")
+value = TextContent("$48,294", "large-heavy")
+trend = TextContent("+12.5% from last month", "small")

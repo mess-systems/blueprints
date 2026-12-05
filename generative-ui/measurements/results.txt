@@ -1,0 +1,34 @@
+
+===== o200k_base (GPT-5 family)
+[A] OpenUI repo samples (7 scenarios)
+    chart-with-data      {'OpenUI Lang': 231, 'YAML': 465, 'json-render JSONL': 520, 'C1 JSON pretty': 498, 'C1 JSON minified': 271}
+    contact-form         {'OpenUI Lang': 294, 'YAML': 763, 'json-render JSONL': 893, 'C1 JSON pretty': 824, 'C1 JSON minified': 431}
+    dashboard            {'OpenUI Lang': 1226, 'YAML': 2129, 'json-render JSONL': 2247, 'C1 JSON pretty': 2182, 'C1 JSON minified': 1207}
+    e-commerce-product   {'OpenUI Lang': 1166, 'YAML': 2146, 'json-render JSONL': 2449, 'C1 JSON pretty': 2344, 'C1 JSON minified': 1363}
+    pricing-page         {'OpenUI Lang': 1195, 'YAML': 2231, 'json-render JSONL': 2487, 'C1 JSON pretty': 2285, 'C1 JSON minified': 1378}
+    settings-panel       {'OpenUI Lang': 540, 'YAML': 1078, 'json-render JSONL': 1244, 'C1 JSON pretty': 1195, 'C1 JSON minified': 656}
+    simple-table         {'OpenUI Lang': 148, 'YAML': 317, 'json-render JSONL': 340, 'C1 JSON pretty': 322, 'C1 JSON minified': 181}
+    TOTAL {'OpenUI Lang': 4800, 'YAML': 9129, 'json-render JSONL': 10180, 'C1 JSON pretty': 9650, 'C1 JSON minified': 5487}
+    OpenUI Lang vs YAML = 47.4%
+    OpenUI Lang vs json-render JSONL = 52.8%
+    OpenUI Lang vs C1 JSON pretty = 50.3%
+    OpenUI Lang vs C1 JSON minified = 12.5%
+[B] A2UI official pairs (36): Express=9550 JSON-min=17848 JSON-pretty=31420; Express vs min 46.5%, vs pretty 69.6%
+[C] hand-written stat card: {'OpenUI Lang': 51, 'A2UI Express': 48, 'A2UI JSON v1.0': 103, 'json-render spec JSON': 120, 'fixed tool-call args (CopilotKit/AI SDK style)': 31}
+
+===== Qwen2.5 BPE
+[A] OpenUI repo samples (7 scenarios)
+    chart-with-data      {'OpenUI Lang': 260, 'YAML': 497, 'json-render JSONL': 537, 'C1 JSON pretty': 527, 'C1 JSON minified': 294}
+    contact-form         {'OpenUI Lang': 295, 'YAML': 785, 'json-render JSONL': 892, 'C1 JSON pretty': 825, 'C1 JSON minified': 424}
+    dashboard            {'OpenUI Lang': 1424, 'YAML': 2399, 'json-render JSONL': 2460, 'C1 JSON pretty': 2378, 'C1 JSON minified': 1382}
+    e-commerce-product   {'OpenUI Lang': 1242, 'YAML': 2308, 'json-render JSONL': 2549, 'C1 JSON pretty': 2426, 'C1 JSON minified': 1430}
+    pricing-page         {'OpenUI Lang': 1231, 'YAML': 2343, 'json-render JSONL': 2533, 'C1 JSON pretty': 2312, 'C1 JSON minified': 1393}
+    settings-panel       {'OpenUI Lang': 535, 'YAML': 1113, 'json-render JSONL': 1246, 'C1 JSON pretty': 1192, 'C1 JSON minified': 639}
+    simple-table         {'OpenUI Lang': 167, 'YAML': 335, 'json-render JSONL': 350, 'C1 JSON pretty': 341, 'C1 JSON minified': 197}
+    TOTAL {'OpenUI Lang': 5154, 'YAML': 9780, 'json-render JSONL': 10567, 'C1 JSON pretty': 10001, 'C1 JSON minified': 5759}
+    OpenUI Lang vs YAML = 47.3%
+    OpenUI Lang vs json-render JSONL = 51.2%
+    OpenUI Lang vs C1 JSON pretty = 48.5%
+    OpenUI Lang vs C1 JSON minified = 10.5%
+[B] A2UI official pairs (36): Express=10056 JSON-min=17919 JSON-pretty=31971; Express vs min 43.9%, vs pretty 68.5%
+[C] hand-written stat card: {'OpenUI Lang': 56, 'A2UI Express': 53, 'A2UI JSON v1.0': 108, 'json-render spec JSON': 123, 'fixed tool-call args (CopilotKit/AI SDK style)': 36}
