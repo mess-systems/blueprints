@@ -1,0 +1,18 @@
+# EXAMPLE only. The thin CI caller of a project made from the pipeline template.
+# The tag is pinned; Renovate raises it. Pin by commit SHA for stricter supply chain control.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    uses: mess-systems/app-factory/.github/workflows/reusable-ci.yml@v0.1.0
+    with:
+      run-build: true
+      run-test: true
+      run-lint: true
+      run-e2e: false

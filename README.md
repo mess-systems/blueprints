@@ -24,6 +24,7 @@ A blueprint is a ready solution for one capability. It answers four questions:
 | [sdlc-ci-runners/](sdlc-ci-runners/README.ru.md) | Self-hosted GitHub Actions runners in Kubernetes: ARC runner scale sets, rootless BuildKit with registry cache, no privileged docker, a separate pool for pull requests | Draft, evolving |
 | [device-workstation-stages/](device-workstation-stages/README.ru.md) | Employee workstation as code: OS standard by stage (Ubuntu LTS now, Omarchy as a candidate), developer environments outside the OS (Nix, Dev Containers), rebuild instead of full-disk backup, kernel and memory safeguards, recovery drills | Draft, evolving |
 | [generative-ui/](generative-ui/) | Generative UI on a self-hosted open source stack: three levels of expressiveness (tool call to a component, declarative screens, third-party apps over MCP Apps), AG-UI transport, reliability loop, measured token length of formats | Draft, evolving |
+| [adlc-app-pipeline/](adlc-app-pipeline/) | Pipeline for producing applications with coding agents: requirement, OpenSpec change, acceptance scenarios, agent prompt, scrub, pull request, acceptance, retrospective; three layers (Copier skeleton, reusable workflow, checks package) updated by Renovate; a rule that promotes every lesson to the strongest safeguard | Draft, evolving |
 
 Planned next: AI gateway, identity.
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "EXAMPLE only. A shared preset for projects made from the pipeline template.",
+  "extends": ["config:recommended"],
+  "labels": ["chore", "dependencies"],
+  "packageRules": [
+    {
+      "description": "The pipeline template: one pull request that runs copier update",
+      "matchManagers": ["copier"],
+      "groupName": "app-factory template",
+      "commitMessagePrefix": "chore(factory):",
+      "labels": ["chore", "dependencies", "factory"]
+    }
+  ]
+}
