@@ -1,0 +1,30 @@
+# Blueprint iam-crypto: EXAMPLE, not a running configuration.
+# Fictional names under mess.systems.
+# Encryption at rest for etcd with a local key. The key is 32 random bytes,
+# base64 encoded, delivered from OpenBao when the control plane is deployed.
+# It never sits in the repository and never in the same place as the backups
+# of etcd.
+# Official form: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+#
+# The first provider in the list is used for writes. The identity provider is
+# kept last only while unencrypted objects remain in etcd; it is removed after
+# every object has been rewritten.
+#
+# A local key protects against a compromise of etcd, not against a compromise
+# of the control plane host: the key is readable from this file on the host.
+#
+# Generate a key on the control plane host:
+#   head -c 32 /dev/urandom | base64
+
+apiVersion: apiserver.config.k8s.io/v1
+kind: EncryptionConfiguration
+resources:
+  - resources:
+      - secrets
+      - configmaps
+    providers:
+      - secretbox:
+          keys:
+            - name: key1
+              secret: <BASE 64 ENCODED 32-BYTE KEY FROM OPENBAO>
+      - identity: {}
