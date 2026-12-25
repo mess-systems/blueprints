@@ -372,6 +372,17 @@ flowchart LR
 
 **Трассировки.** Доступ к проекту Langfuse выдаётся группой `app-llm-traces-user`; промпты и ответы видны только участникам проекта. Отдельные проекты Langfuse заводятся на каждую юрисдикцию и на продукт X.
 
+**Корпоративная память и базы знаний.** Слой прав для общей памяти людей и агентов обязателен. Требования:
+
+1. Агент — отдельный субъект без прав по умолчанию. Доступ к базе знаний, узлу или документу выдаётся явной связью, с ограниченной областью и возможностью отзыва.
+2. Поиск и ответ выполняются в рамках прав человека, от имени которого работает агент. Итоговое разрешение — пересечение прав агента и прав пользователя.
+3. Фильтрация по правам выполняется до поиска (pre-filtering по списку разрешённых документов) или внутри него. Сервисная учётка, которая обходит права конечного пользователя, для ответов людям не используется.
+4. Право править содержимое страницы отделено от права менять структуру дерева: агент, который ведёт Wiki, получает первое без второго.
+5. Увольнение входит в модель памяти: личные области памяти переходят преемнику, связи агентов с этим человеком отзываются, доступ агентов пересматривается.
+6. Права исходных систем (Confluence, диски, wiki) синхронизируются со слоем прав, задержка отзыва контролируется.
+
+Два варианта реализации. Для пилота по правилу «одна база знаний — одна аудитория» подходит [Tencent/WeKnora](https://github.com/Tencent/WeKnora) `v0.9.3` (MIT): RAG, самоподдерживаемая Wiki, агент и MCP-сервер, но права задаются на уровне базы знаний, а встроенный MCP-эндпоинт аутентифицирует эндпоинт, а не конечного пользователя, поэтому каждой аудитории выделяется своя база знаний и свой эндпоинт. Для продакшена с правами на уровне документа нужна связка: движок индексации, Wiki и ответов (WeKnora или свой поиск поверх Qdrant или pgvector), [OpenFGA](https://github.com/openfga/openfga) как единый источник решений о доступе и [Graphiti](https://github.com/getzep/graphiti) или [Cognee](https://github.com/topoteretes/cognee) как эпизодическая и темпоральная память агентов. Схема OpenFGA и сравнение систем: [iam-access-management, раздел 6.1](../iam-access-management/README.ru.md#61-права-на-корпоративные-базы-знаний-и-память-агентов) и [разбор на mess.systems](https://mess.systems/ru/blog/weknora-vs-onyx-company-brain-2026/).
+
 ## 10. Сеть
 
 1. **Группы и политики.** Каждый ресурс доступен только по политике `<группа> -> <ресурс>`; встроенная политика `Default` выключена. Шлюз, Langfuse, API песочниц и MCP-серверы доступны только из сети NetBird ([NetBird, Access Control](https://docs.netbird.io/manage/access-control)).
@@ -779,6 +790,7 @@ flowchart LR
 - Песочницы: [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox), [agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [gVisor](https://gvisor.dev/docs/), [Kata Containers](https://katacontainers.io/)
 - Навыки: [Agent Skills](https://agentskills.io/specification), [MCP Skills](https://modelcontextprotocol.io/extensions/skills/overview), [agentgateway MCP spec compatibility (Skills)](https://agentgateway.dev/docs/standalone/latest/documentation/mcp/spec-compatibility/#skills), [skills-registry](https://github.com/mess-systems/skills-registry) ([пример `agentgateway`](https://github.com/mess-systems/skills-registry/tree/main/examples/agentgateway)), [Forgejo CLI](https://forgejo.org/docs/latest/admin/command-line/)
 - Защита данных: [guardrails-llm-filter](https://github.com/cloud-ru-tech/guardrails-llm-filter)
+- Корпоративная память и права: [Tencent/WeKnora](https://github.com/Tencent/WeKnora), [OpenFGA](https://github.com/openfga/openfga), [Graphiti](https://github.com/getzep/graphiti), [Cognee](https://github.com/topoteretes/cognee), [разбор на mess.systems](https://mess.systems/ru/blog/weknora-vs-onyx-company-brain-2026/)
 - Git: [githooks](https://git-scm.com/docs/githooks)
 
 Юрисдикции:
