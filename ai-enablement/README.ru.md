@@ -518,7 +518,12 @@ flowchart LR
   S --> D1["~/.agents/skills"]
   T --> P["Project repos<br/>.agents/skills"]
   T --> LFS["Langfuse skills<br/>staging, production"]
+  T --> SR["mess-skills serve<br/>(Sigstore / ECDSA verify)"]
+  SR --> AGW["agentgateway v1.8+<br/>JWT + CEL mcpAuthorization"]
+  AGW --> MCP["MCP-clients"]
+  AGW -. "OTLP traces" .-> LFS
   KC["Keycloak groups"] -- "group to team map" --> R
+  KC -- "JWT groups" --> AGW
   AD["agentdesktop inventory"] -. "skill not in catalog" .-> AL["Alert to CISO queue"]
 ```
 
@@ -527,6 +532,14 @@ flowchart LR
 3. **Выпуск.** Синхронизатор на устройстве ставит только подписанный тег, прошедший `git verify-tag` по списку доверенных ключей; навыки, которых нет в каталоге, он удаляет из управляемых каталогов.
 4. **Запрет.** Запрет навыка на устройстве с правами администратора у пользователя является гигиеной и аудитом, а не границей безопасности: в OpenCode запрет задаётся правилом `permissions`, у других клиентов навык удаляет синхронизатор, а agentdesktop сообщает о навыках вне каталога.
 5. **Наблюдаемость.** Загрузку локального навыка клиент выполняет чтением файла, и шлюз видит только её следствие в промпте. Явное событие использования навыка дают навыки, выданные через Langfuse или MCP.
+
+### 14.3 Второй канал доставки: MCP Skills через `agentgateway` v1.8+ и `skills-registry`
+
+Рядом с локальной синхронизацией по подписанным git-тегам навыки можно отдавать по расширению MCP Skills (SEP-2640) через [`agentgateway`](https://agentgateway.dev/docs/standalone/latest/documentation/mcp/spec-compatibility/#skills) `v1.8.0+` перед сервером `mess-skills serve` из репозитория [`mess-systems/skills-registry`](https://github.com/mess-systems/skills-registry) (рабочая конфигурация, Dockerfile и Compose: [`examples/agentgateway/`](https://github.com/mess-systems/skills-registry/tree/main/examples/agentgateway)).
+
+- **Что делает `agentgateway` `v1.8+`:** проверяет JWT от Keycloak (`mcpAuthentication`), фильтрует навыки и ресурсы правилами CEL `mcpAuthorization` (в правиле `mcp.resource.name` указывается upstream URI, например `skill://platform/review-requirements/`, имя цели лежит отдельно в `mcp.resource.target`, группы берутся из `jwt.groups`), пробрасывает токен дальше (`backendAuth.passthrough`), не кэширует ответы Skills для общего доступа (`ttlMs: 0`, `cacheScope: private`) и отправляет OTLP-трассы (включая URI навыка) через OTel Collector в Langfuse.
+- **Что проверяет `skills-registry` (`mess-skills serve`):** сам шлюз криптографическую подпись навыка **не проверяет**. Повторную проверку JWT по JWKS, проверку подписи (**Sigstore** keyless либо свой ключ **ECDSA P-256 / Ed25519**, а не Minisign), проверку прав по группам на каждом запросе, мгновенный отзыв и `yanked` без перезапуска, а также запись решений в `audit.jsonl` выполняет `mess-skills serve`.
+- **Мультиплексирование с обычными MCP-серверами инструментов:** `mess-skills serve` объявляет пустые `tools` и `prompts` (`listChanged: false`), поэтому `tools/list` и `prompts/list` возвращают пустые списки вместо `-32601`. Связка проверена вживую за `agentgateway v1.8.1` с режимом по умолчанию `failureMode: failClosed`, без обходного `failOpen`.
 
 ## 15. Защита данных в запросах
 
@@ -764,7 +777,7 @@ flowchart LR
 - Cursor: [Bring your own API key](https://cursor.com/help/models-and-usage/api-keys), [Skills](https://cursor.com/docs/skills)
 - agentdesktop: [репозиторий](https://github.com/agentdesktop-dev/agentdesktop)
 - Песочницы: [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox), [agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [gVisor](https://gvisor.dev/docs/), [Kata Containers](https://katacontainers.io/)
-- Навыки: [Agent Skills](https://agentskills.io/specification), [MCP Skills](https://modelcontextprotocol.io/extensions/skills/overview), [Forgejo CLI](https://forgejo.org/docs/latest/admin/command-line/)
+- Навыки: [Agent Skills](https://agentskills.io/specification), [MCP Skills](https://modelcontextprotocol.io/extensions/skills/overview), [agentgateway MCP spec compatibility (Skills)](https://agentgateway.dev/docs/standalone/latest/documentation/mcp/spec-compatibility/#skills), [skills-registry](https://github.com/mess-systems/skills-registry) ([пример `agentgateway`](https://github.com/mess-systems/skills-registry/tree/main/examples/agentgateway)), [Forgejo CLI](https://forgejo.org/docs/latest/admin/command-line/)
 - Защита данных: [guardrails-llm-filter](https://github.com/cloud-ru-tech/guardrails-llm-filter)
 - Git: [githooks](https://git-scm.com/docs/githooks)
 
