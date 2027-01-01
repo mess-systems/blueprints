@@ -1,0 +1,38 @@
+# Blueprint infra/backup: EXAMPLE, not a running configuration.
+# Fictional names under mess.systems. RTO and RPO values are illustrations;
+# the service owner approves actual values after an impact analysis.
+services:
+  - application: shared-data-postgres
+    env: prd
+    class: 1
+    owner: role-database-engineering
+    impact: main services cannot read or write data
+    rto: 4h
+    rpo: 1h
+    recovery: rebuild-and-restore-state
+    jobs:
+      - name: shared-data-postgres-prd-daily
+        kind: full
+        retention: daily
+      - name: shared-data-postgres-prd-hourly
+        kind: wal
+        retention: daily
+    encryption_key: shared/infra/backup/prd/shared-data-postgres
+    offsite_bucket: shared-infra-backup-prd
+    drill: quarterly
+
+  - application: shared-iam-openbao
+    env: prd
+    class: 1
+    owner: role-platform-engineering
+    impact: services cannot obtain secrets or keys
+    rto: 2h
+    rpo: 4h
+    recovery: rebuild-and-restore-state
+    jobs:
+      - name: shared-iam-openbao-prd-hourly
+        kind: full
+        retention: daily
+    encryption_key: shared/infra/backup/prd/shared-iam-openbao
+    offsite_bucket: shared-infra-backup-prd
+    drill: quarterly
