@@ -30,6 +30,7 @@ A blueprint is a ready solution for one capability. It answers four questions:
 | [generative-ui/](generative-ui/) | Generative UI on a self-hosted open source stack: three levels of expressiveness (tool call to a component, declarative screens, third-party apps over MCP Apps), AG-UI transport, reliability loop, measured token length of formats | Draft, evolving |
 | [adlc-app-pipeline/](adlc-app-pipeline/) | Pipeline for producing applications with coding agents: requirement, OpenSpec change, acceptance scenarios, agent prompt, scrub, pull request, acceptance, retrospective; three layers (Copier skeleton, reusable workflow, checks package) updated by Renovate; a rule that promotes every lesson to the strongest safeguard | Draft, evolving |
 | [iam-crypto/](iam-crypto/README.ru.md) | Encryption and key management: OpenBao as the single source of secrets, keys and certificates; encryption map by layer (TLS, application data, databases, object storage, backups, disks, Kubernetes), artifact signing, audit | Draft, evolving |
+| [infra-backup/](infra-backup/README.ru.md) | Backup and recovery of servers and databases: RTO and RPO classes, Proxmox VE backups to NAS, an encrypted offsite copy in Cloudflare R2, restore and drills | Draft, evolving |
 
 Planned next: AI gateway, identity.
 
