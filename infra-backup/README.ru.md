@@ -44,13 +44,13 @@
 | Часть | Роль | Продукт | Радар |
 |---|---|---|---|
 | Каталог услуг | Классы критичности, RTO и RPO, владелец, способ восстановления | Файлы YAML в репозитории инфраструктуры | — |
-| Копии виртуальных машин и контейнеров | Копия гостевой системы целиком | Proxmox VE, `vzdump`, сжатие zstd | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-ve.md) |
+| Копии виртуальных машин и контейнеров | Копия гостевой системы целиком | Proxmox VE, `vzdump`, сжатие zstd | [Proxmox VE Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-ve.md); [Zstandard Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/zstd.md) |
 | Копии баз данных | Согласованные дампы и восстановление на момент времени | PostgreSQL: `pg_dump`, `pg_dumpall`, базовые копии и архив WAL | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/postgresql.md) |
 | Базы данных в Kubernetes | Непрерывное копирование PostgreSQL | CloudNativePG | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/cloudnative-pg.md) |
-| Основное хранилище копий | Быстрое локальное восстановление | NAS с общим ресурсом SMB | — |
+| Основное хранилище копий | Быстрое локальное восстановление | NAS с общим ресурсом SMB 3 | [SMB 3 Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/smb.md) |
 | Внешняя зашифрованная копия | Отдельный узел сам забирает (pull) завершённые копии с NAS и шифрует их | Restic | [Trial](https://github.com/mess-systems/tech-radar/blob/main/technologies/restic.md) |
-| Внешнее хранилище | Копия на другой площадке с защитой от удаления и перезаписи | Cloudflare R2, bucket locks | карточки нет: зарегистрировать в техрадаре до включения в состав |
-| Сервер резервного копирования | Дедупликация, инкрементальные копии, раздельные права; подключается со среднего этапа | Proxmox Backup Server (PBS) | карточки нет: зарегистрировать в техрадаре до включения в состав |
+| Внешнее хранилище | Копия на другой площадке с защитой от удаления и перезаписи | Cloudflare R2, bucket locks | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/cloudflare-r2.md) |
+| Сервер резервного копирования | Дедупликация, инкрементальные копии, раздельные права; подключается со среднего этапа | Proxmox Backup Server (PBS) | [Assess](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-backup-server.md) |
 | Секреты | Пароли сервисных учётных записей, ключи шифрования | OpenBao | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/openbao.md) |
 | Вход людей | Единый вход со вторым фактором | Keycloak | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/keycloak.md) |
 | Развёртывание | Задания, учётные записи, политики и проверка отклонений | Ansible | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/ansible.md) |
@@ -125,7 +125,7 @@
 | Журнал копий | Ansible автоматически записывает каждый запуск; журнал передаётся в Loki и Wazuh | Автоматические отчёты по услугам из журнала | Сводные доказательства по всем площадкам |
 | Тонкие пулы | Проверка overcommit и свободного места перед каждым копированием | То же | То же на каждой площадке |
 
-**Когда переходить к среднему этапу.** Первое учение простого этапа показало RTO и RPO в пределах утверждённых значений; PBS получил карточку в техрадаре; объём полных копий на NAS растёт быстрее, чем хранилище, или окно копирования перестало вмещать задания. Перед переходом проверяется передача копий из PBS во внешнюю копию.
+**Когда переходить к среднему этапу.** Первое учение простого этапа показало RTO и RPO в пределах утверждённых значений; PBS перешёл в техрадаре из [Assess](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-backup-server.md) в Trial или Adopt после проверки передачи копий и пробного восстановления; объём полных копий на NAS растёт быстрее, чем хранилище, или окно копирования перестало вмещать задания. Перед переходом проверяется передача копий из PBS во внешнюю копию.
 
 **Когда переходить к целевому этапу.** Появилась вторая рабочая площадка, или потеря основной площадки требует восстановления быстрее, чем позволяет загрузка данных из R2 через имеющийся канал, или аудит требует автоматического отчёта по всем системам.
 
@@ -415,9 +415,9 @@ Loki и Wazuh находятся отдельно от узлов Proxmox VE и 
 |---|---|---|
 | Только `vzdump` на NAS | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-ve.md) | Нет копии на другой площадке и защиты от удаления; не выполняет [T-INFRA-006](https://github.com/mess-systems/requirements/blob/main/catalog/infra/T-INFRA-006.md) |
 | Только Restic для всех систем | [Trial](https://github.com/mess-systems/tech-radar/blob/main/technologies/restic.md) | Для восстановления виртуальной машины целиком удобнее штатное восстановление Proxmox VE |
-| Только Cloudflare R2 без NAS | карточки нет | Локальное восстановление зависело бы от внешнего канала |
+| Только Cloudflare R2 без NAS | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/cloudflare-r2.md) | Локальное восстановление зависело бы от внешнего канала |
 | RustFS как локальное хранилище Restic | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/rustfs.md) | Подходит как замена NAS для файловых копий; не заменяет внешнюю копию на другой площадке |
-| PBS с первого этапа | карточки нет | Нет карточки в техрадаре; вводится на среднем этапе |
+| PBS с первого этапа | [Assess](https://github.com/mess-systems/tech-radar/blob/main/technologies/proxmox-backup-server.md) | Находится на этапе оценки; вводится на среднем этапе после перевода в Trial или Adopt |
 | Управление NAS по SSH через Ansible | [Adopt](https://github.com/mess-systems/tech-radar/blob/main/technologies/ansible.md) | Требует административного доступа, которого у сервисных учётных записей быть не должно |
 
 **Решение.** На простом этапе Proxmox VE пишет копии `vzdump` на NAS, а отдельный узел забирает их и сохраняет через Restic в Cloudflare R2 с блокировкой. На среднем этапе для образов добавляется PBS, внешняя копия остаётся. Restic используется с первого этапа, поэтому перед вводом нужна успешная проверка восстановления; после неё предлагается пересмотреть его кольцо Trial.
@@ -435,13 +435,12 @@ Loki и Wazuh находятся отдельно от узлов Proxmox VE и 
 
 ## 14. Открытые вопросы
 
-1. Регистрация Cloudflare R2 и Proxmox Backup Server в техрадаре.
-2. Сроки хранения копий и длительность блокировки объектов R2 для каждого класса данных.
-3. Как передавать копии из PBS в Cloudflare R2 на среднем этапе.
-4. Нужны ли в стандарте именования отдельные имена для локальной и внешней копии одной плоскости.
-5. Какие журналы Cloudflare R2 передаются в Wazuh и каким способом.
-6. Какой сборщик передаёт журнал копий в Loki и как подтверждается доставка в Loki и Wazuh: проверить.
-7. Как плейбук читает показатели тонких пулов каждого типа хранилища Proxmox VE с учётной записью только на чтение: проверить.
+1. Сроки хранения копий и длительность блокировки объектов R2 для каждого класса данных.
+2. Как передавать копии из PBS в Cloudflare R2 на среднем этапе.
+3. Нужны ли в стандарте именования отдельные имена для локальной и внешней копии одной плоскости.
+4. Какие журналы Cloudflare R2 передаются в Wazuh и каким способом.
+5. Какой сборщик передаёт журнал копий в Loki и как подтверждается доставка в Loki и Wazuh: проверить.
+6. Как плейбук читает показатели тонких пулов каждого типа хранилища Proxmox VE с учётной записью только на чтение: проверить.
 
 ## Источники
 
