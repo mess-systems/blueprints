@@ -31,6 +31,7 @@ A blueprint is a ready solution for one capability. It answers four questions:
 | [adlc-app-pipeline/](adlc-app-pipeline/) | Pipeline for producing applications with coding agents: requirement, OpenSpec change, acceptance scenarios, agent prompt, scrub, pull request, acceptance, retrospective; three layers (Copier skeleton, reusable workflow, checks package) updated by Renovate; a rule that promotes every lesson to the strongest safeguard | Draft, evolving |
 | [iam-crypto/](iam-crypto/README.ru.md) | Encryption and key management: OpenBao as the single source of secrets, keys and certificates; encryption map by layer (TLS, application data, databases, object storage, backups, disks, Kubernetes), artifact signing, audit | Draft, evolving |
 | [infra-backup/](infra-backup/README.ru.md) | Backup and recovery of servers and databases: RTO and RPO classes, Proxmox VE backups to NAS, an encrypted offsite copy in Cloudflare R2, restore and drills | Draft, evolving |
+| [b2c-ai-platform/](b2c-ai-platform/README.ru.md) | External users' access to shared language models through one account: sign-in, token and cost accounting, quotas, plan entitlements, billing and abuse protection | Draft, outline |
 
 Planned next: AI gateway, identity.
 

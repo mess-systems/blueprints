@@ -31,6 +31,7 @@
 | [adlc-app-pipeline/](adlc-app-pipeline/README.md) | 与编码智能体共同生产应用的流水线：需求、OpenSpec 变更、验收场景、智能体提示词、清理扫描、拉取请求、验收、复盘；三层结构（Copier 骨架、可复用工作流、检查包），由 Renovate 推送更新；把每条教训提升为最强防护的规则 | 草稿，持续演进 |
 | [iam-crypto/](iam-crypto/README.ru.md) | 加密与密钥管理：以 OpenBao 作为密钥、证书和机密的统一来源；按层给出加密地图（TLS、应用数据、数据库、对象存储、备份、磁盘、Kubernetes），产物签名与审计 | 草稿，持续演进 |
 | [infra-backup/](infra-backup/README.ru.md) | 服务器和数据库的备份与恢复：RTO 和 RPO 分级、Proxmox VE 备份到 NAS、Cloudflare R2 中的加密异地副本、恢复与演练 | 草稿，持续演进 |
+| [b2c-ai-platform/](b2c-ai-platform/README.ru.md) | 外部用户通过一个账户访问共享语言模型：登录、令牌和费用核算、配额、套餐权限、计费和防滥用 | 草稿，结构概要 |
 
 计划中：AI 网关、身份。
 
